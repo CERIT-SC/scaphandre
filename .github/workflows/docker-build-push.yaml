@@ -11,7 +11,7 @@ permissions:
 
 env:
   OURCR_IMAGE: ${{ secrets.REGISTRY_URL }}/scaphandre/scaphandre:${{ github.ref_name }}
-  GHCR_IMAGE: ghcr.io/CERIT-SC/scaphandre:${{ github.ref_name }}
+  GHCR_IMAGE: ghcr.io/cerit-sc/scaphandre:${{ github.ref_name }}
 
 jobs:
   build_and_push:
