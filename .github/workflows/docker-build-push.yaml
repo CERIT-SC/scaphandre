@@ -11,7 +11,7 @@ permissions:
 
 env:
   OURCR_IMAGE: ${{ secrets.REGISTRY_URL }}/scaphandre/scaphandre:${{ github.ref_name }}
-  GHCR_IMAGE: ${{ env.GHCR }}/CERIT-SC/scaphandre:${{ github.ref_name }}
+  GHCR_IMAGE: ghcr.io/CERIT-SC/scaphandre:${{ github.ref_name }}
 
 jobs:
   build_and_push:
@@ -31,7 +31,7 @@ jobs:
       - name: Login to GitHub Container Registry
         uses: docker/login-action@v3
         with:
-          registry: ${{ env.GHCR }}
+          registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
