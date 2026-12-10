@@ -49,9 +49,9 @@ impl RiemannClient {
         event.set_host(metric.hostname.to_string());
         event.set_service(metric.name.to_string());
         event.set_state(metric.state.to_string());
-        event.set_tags(protobuf::RepeatedField::from_vec(metric.tags.clone()));
+        event.tags = metric.tags.clone();
         if !attributes.is_empty() {
-            event.set_attributes(protobuf::RepeatedField::from_vec(attributes));
+            event.attributes = attributes;
         }
         event.set_description(metric.description.to_string());
 
